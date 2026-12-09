@@ -59,13 +59,8 @@ class HomeDashboardScreen extends ConsumerWidget {
                 // 1. Offline State Indicator
                 OfflineBanner(isOffline: homeState.isOffline),
 
-                // 2. Home Header (Greeting + Hugeicons Notification Bell)
-                // unreadCount is read directly from notificationsStateProvider —
-                // the single source of truth for the badge.
+                // 2. Home Header (Greeting + Notification Bell)
                 HomeHeader(
-                  userName: homeState.userName,
-                  businessName: homeState.businessName,
-                  avatarId: homeState.avatarId,
                   unreadCount: notifState.unreadCount,
                   isNewUser: homeState.isNewUser,
                 ),

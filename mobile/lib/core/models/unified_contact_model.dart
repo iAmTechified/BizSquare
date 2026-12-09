@@ -58,6 +58,7 @@ class UnifiedContactModel {
   final String? matchReason;
   final bool isMutual;
   final ContactSyncState syncState;
+  final String? customPhotoUrl;
 
   const UnifiedContactModel({
     required this.id,
@@ -80,6 +81,7 @@ class UnifiedContactModel {
     this.matchReason,
     this.isMutual = false,
     this.syncState = ContactSyncState.synced,
+    this.customPhotoUrl,
   });
 
   bool get hasWhatsApp => PhoneNormalizer.isValidWhatsAppCandidate(phoneNumber);

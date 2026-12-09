@@ -333,7 +333,7 @@ class _SpotlightScreenState extends ConsumerState<SpotlightScreen> {
                   borderRadius: BorderRadius.circular(12),
                 ),
                 child: const HugeIcon(
-                  icon: HugeIcons.strokeRoundedFlash,
+                  icon: HugeIcons.strokeRoundedStar,
                   color: Colors.white,
                   size: 22,
                 ),
@@ -766,7 +766,7 @@ class _SpotlightScreenState extends ConsumerState<SpotlightScreen> {
               ),
               const Divider(height: 24),
               _buildExplainerRow(
-                icon: HugeIcons.strokeRoundedFlash,
+                icon: HugeIcons.strokeRoundedStar,
                 title: "3. Your Spotlight Turn",
                 desc: 'When it is your turn, your verified business offer is submitted and broadcasted across dozens of business communities.',
                 isDark: isDark,

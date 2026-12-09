@@ -163,15 +163,9 @@ class ContactCard extends StatelessWidget {
                         const SizedBox(width: 4),
                       ],
 
-                      // Avatar
-                      AnimatedCritterAvatar(
-                        avatar: AvatarService.getAvatarByIndex(contact.avatarId),
-                        size: 44,
-                        showGlow: false,
-                      ),
-                      const SizedBox(width: 12),
+                      _ContactInitialsAvatar(contact: contact, size: 40),
+                      const SizedBox(width: 10),
 
-                      // Name, Offer & Square Badge
                       Expanded(
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
@@ -182,7 +176,7 @@ class ContactCard extends StatelessWidget {
                                   child: Text(
                                     contact.displayName,
                                     style: GoogleFonts.plusJakartaSans(
-                                      fontSize: 15,
+                                      fontSize: 14,
                                       fontWeight: FontWeight.w800,
                                       color: isDark ? const Color(0xFFF8FAFC) : const Color(0xFF0F172A),
                                       letterSpacing: -0.2,
@@ -194,9 +188,9 @@ class ContactCard extends StatelessWidget {
                                 if (contact.isSquareContact) ...[
                                   const SizedBox(width: 6),
                                   Container(
-                                    padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+                                    padding: const EdgeInsets.symmetric(horizontal: 5, vertical: 1.5),
                                     decoration: BoxDecoration(
-                                      color: const Color(0xFF0058FF).withValues(alpha: 0.12),
+                                      color: const Color(0xFF0058FF).withValues(alpha: 0.1),
                                       borderRadius: BorderRadius.circular(4),
                                     ),
                                     child: Text(
@@ -212,11 +206,11 @@ class ContactCard extends StatelessWidget {
                                 ],
                               ],
                             ),
-                            const SizedBox(height: 2),
+                            const SizedBox(height: 1),
                             Text(
                               contact.displaySubtitle,
                               style: GoogleFonts.plusJakartaSans(
-                                fontSize: 12,
+                                fontSize: 11.5,
                                 fontWeight: FontWeight.w600,
                                 color: contact.isSquareContact
                                     ? const Color(0xFF0058FF)
@@ -229,55 +223,52 @@ class ContactCard extends StatelessWidget {
                         ),
                       ),
 
-                      // Star Toggle Button
                       IconButton(
+                        constraints: const BoxConstraints(),
+                        padding: const EdgeInsets.all(6),
                         icon: HugeIcon(
                           icon: contact.isStarred ? HugeIcons.strokeRoundedStar : HugeIcons.strokeRoundedStar,
                           color: contact.isStarred ? const Color(0xFFF59E0B) : const Color(0xFF94A3B8),
-                          size: 20,
+                          size: 18,
                         ),
                         onPressed: onStarToggle,
                       ),
                     ],
                   ),
 
-                  // Expanded Section
                   if (isExpanded) ...[
-                    const Divider(height: 20),
+                    const Divider(height: 16),
 
-                    // Phone & Gained Date
                     Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
                         Text(
-                          PhoneNormalizer.formatDisplay(contact.phoneNumber),
+                          contact.phoneNumber,
                           style: GoogleFonts.plusJakartaSans(
-                            fontSize: 13,
+                            fontSize: 12,
                             fontWeight: FontWeight.w700,
                             color: isDark ? const Color(0xFFCBD5E1) : const Color(0xFF334155),
                           ),
                         ),
-                        if (contact.gainedDate != null)
-                          Text(
-                            _formatSmartDate(contact.gainedDate),
-                            style: GoogleFonts.plusJakartaSans(
-                              fontSize: 11,
-                              fontWeight: FontWeight.w600,
-                              color: const Color(0xFF0058FF),
-                            ),
+                        Text(
+                          _formatSmartDate(contact.gainedDate),
+                          style: GoogleFonts.plusJakartaSans(
+                            fontSize: 11,
+                            fontWeight: FontWeight.w500,
+                            color: isDark ? const Color(0xFF64748B) : const Color(0xFF94A3B8),
                           ),
+                        ),
                       ],
                     ),
 
-                    // Labels Pills
                     if (contact.labels.isNotEmpty) ...[
-                      const SizedBox(height: 8),
+                      const SizedBox(height: 6),
                       Wrap(
                         spacing: 6,
                         runSpacing: 4,
                         children: contact.labels.map((lbl) {
                           return Container(
-                            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+                            padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 2),
                             decoration: BoxDecoration(
                               color: isDark ? const Color(0xFF1E293B) : const Color(0xFFF1F5F9),
                               borderRadius: BorderRadius.circular(6),
@@ -298,37 +289,33 @@ class ContactCard extends StatelessWidget {
                       ),
                     ],
 
-                    const SizedBox(height: 14),
+                    const SizedBox(height: 10),
 
-                    // Communication Action Buttons
                     Row(
                       children: [
                         if (contact.hasPhoneCall)
-                          _buildActionBtn(
+                          _buildSubtleActionBtn(
                             icon: HugeIcons.strokeRoundedCall,
                             label: 'Call',
                             color: const Color(0xFF0058FF),
                             onTap: _makeCall,
-                            isDark: isDark,
                           ),
                         if (contact.hasSms) ...[
-                          const SizedBox(width: 8),
-                          _buildActionBtn(
+                          const SizedBox(width: 10),
+                          _buildSubtleActionBtn(
                             icon: HugeIcons.strokeRoundedMessage01,
                             label: 'SMS',
-                            color: const Color(0xFF475569),
+                            color: isDark ? const Color(0xFF94A3B8) : const Color(0xFF64748B),
                             onTap: _sendSms,
-                            isDark: isDark,
                           ),
                         ],
                         if (contact.hasWhatsApp) ...[
-                          const SizedBox(width: 8),
-                          _buildActionBtn(
+                          const SizedBox(width: 10),
+                          _buildSubtleActionBtn(
                             icon: HugeIcons.strokeRoundedChat01,
                             label: 'WhatsApp',
                             color: const Color(0xFF25D366),
                             onTap: _openWhatsApp,
-                            isDark: isDark,
                           ),
                         ],
                         const Spacer(),
@@ -336,9 +323,9 @@ class ContactCard extends StatelessWidget {
                           onTap: () {
                             context.push('/contacts/details', extra: contact);
                           },
-                          borderRadius: BorderRadius.circular(8),
+                          borderRadius: BorderRadius.circular(6),
                           child: Padding(
-                            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
+                            padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 4),
                             child: Row(
                               children: [
                                 Text(
@@ -371,22 +358,17 @@ class ContactCard extends StatelessWidget {
     );
   }
 
-  Widget _buildActionBtn({
+  Widget _buildSubtleActionBtn({
     required dynamic icon,
     required String label,
     required Color color,
     required VoidCallback onTap,
-    required bool isDark,
   }) {
     return InkWell(
       onTap: onTap,
-      borderRadius: BorderRadius.circular(8),
-      child: Container(
-        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
-        decoration: BoxDecoration(
-          color: color.withValues(alpha: 0.12),
-          borderRadius: BorderRadius.circular(8),
-        ),
+      borderRadius: BorderRadius.circular(6),
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 4),
         child: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
@@ -401,6 +383,62 @@ class ContactCard extends StatelessWidget {
               ),
             ),
           ],
+        ),
+      ),
+    );
+  }
+}
+
+class _ContactInitialsAvatar extends StatelessWidget {
+  final UnifiedContactModel contact;
+  final double size;
+
+  const _ContactInitialsAvatar({required this.contact, required this.size});
+
+  String _getInitials(String name) {
+    final parts = name.trim().split(RegExp(r'\s+'));
+    if (parts.isEmpty || parts[0].isEmpty) return '?';
+    if (parts.length == 1) return parts[0][0].toUpperCase();
+    return '${parts[0][0]}${parts[1][0]}'.toUpperCase();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final initials = _getInitials(contact.displayName);
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+
+    if (contact.customPhotoUrl != null && contact.customPhotoUrl!.isNotEmpty) {
+      return CircleAvatar(
+        radius: size / 2,
+        backgroundImage: NetworkImage(contact.customPhotoUrl!),
+        backgroundColor: const Color(0xFF0058FF).withValues(alpha: 0.1),
+      );
+    }
+
+    return Container(
+      width: size,
+      height: size,
+      decoration: BoxDecoration(
+        color: contact.isSquareContact
+            ? const Color(0xFF0058FF).withValues(alpha: 0.12)
+            : (isDark ? const Color(0xFF1E293B) : const Color(0xFFF1F5F9)),
+        shape: BoxShape.circle,
+        border: Border.all(
+          color: contact.isSquareContact
+              ? const Color(0xFF0058FF).withValues(alpha: 0.3)
+              : (isDark ? const Color(0xFF334155) : const Color(0xFFE2E8F0)),
+        ),
+      ),
+      child: Center(
+        child: Text(
+          initials,
+          style: GoogleFonts.plusJakartaSans(
+            fontSize: size * 0.38,
+            fontWeight: FontWeight.w800,
+            color: contact.isSquareContact
+                ? const Color(0xFF0058FF)
+                : (isDark ? const Color(0xFFCBD5E1) : const Color(0xFF475569)),
+          ),
         ),
       ),
     );

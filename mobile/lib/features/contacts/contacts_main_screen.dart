@@ -9,6 +9,7 @@ import 'widgets/contact_card.dart';
 import 'widgets/square_contacts_tab.dart';
 import 'widgets/all_contacts_tab.dart';
 import 'widgets/contact_action_sheet.dart';
+import 'widgets/sync_storage_selector_sheet.dart';
 import 'widgets/merge_duplicates_sheet.dart';
 import 'widgets/label_manager_sheet.dart';
 
@@ -39,6 +40,8 @@ class _ContactsMainScreenState extends ConsumerState<ContactsMainScreen> with Si
     super.dispose();
   }
 
+  String _selectedSyncAccountId = 'google_primary';
+
   void _openActionSheet() {
     final state = ref.read(contactsStateProvider);
     final notifier = ref.read(contactsStateProvider.notifier);
@@ -48,6 +51,18 @@ class _ContactsMainScreenState extends ConsumerState<ContactsMainScreen> with Si
       duplicateCount: state.duplicatePairs.length,
       onReviewDuplicates: () => _openMergeSheet(),
       onManageLabels: () => _openLabelsSheet(),
+      onSelectSyncAccount: () {
+        SyncStorageSelectorSheet.show(
+          context,
+          currentSelectedAccountId: _selectedSyncAccountId,
+          onAccountSelected: (acc) {
+            setState(() => _selectedSyncAccountId = acc.id);
+            ScaffoldMessenger.of(context).showSnackBar(
+              SnackBar(content: Text('Target storage account set to ${acc.label}')),
+            );
+          },
+        );
+      },
       onSyncNow: () async {
         await notifier.loadContacts();
         if (mounted) {
@@ -145,7 +160,7 @@ class _ContactsMainScreenState extends ConsumerState<ContactsMainScreen> with Si
           children: [
             // Top Header: Title & Overflow Actions Button
             Padding(
-              padding: const EdgeInsets.fromLTRB(20, 14, 16, 6),
+              padding: const EdgeInsets.fromLTRB(20, 6, 16, 2),
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
@@ -279,29 +294,48 @@ class _ContactsMainScreenState extends ConsumerState<ContactsMainScreen> with Si
               ),
             ],
 
-            // Tabs Header (Hidden during Search Mode or Label View Mode)
+            // Neutral Compact TabBar Header (Hidden during Search Mode or Label View Mode)
             if (!state.isSearchActive && state.activeLabelFilter == null)
               Container(
+                height: 40,
                 margin: const EdgeInsets.symmetric(horizontal: 20, vertical: 4),
+                padding: const EdgeInsets.all(3),
                 decoration: BoxDecoration(
-                  color: isDark ? const Color(0xFF161E2E) : const Color(0xFFF1F5F9),
-                  borderRadius: BorderRadius.circular(14),
+                  color: isDark ? const Color(0xFF1E293B) : const Color(0xFFF1F5F9),
+                  borderRadius: BorderRadius.circular(12),
                 ),
                 child: TabBar(
                   controller: _tabController,
                   indicator: BoxDecoration(
-                    color: const Color(0xFF0058FF),
-                    borderRadius: BorderRadius.circular(12),
+                    color: isDark ? const Color(0xFF334155) : Colors.white,
+                    borderRadius: BorderRadius.circular(9),
+                    boxShadow: [
+                      BoxShadow(
+                        color: Colors.black.withValues(alpha: isDark ? 0.2 : 0.04),
+                        blurRadius: 4,
+                        offset: const Offset(0, 1),
+                      ),
+                    ],
                   ),
-                  labelColor: Colors.white,
+                  labelColor: isDark ? const Color(0xFFF8FAFC) : const Color(0xFF0F172A),
                   unselectedLabelColor: isDark ? const Color(0xFF94A3B8) : const Color(0xFF64748B),
-                  labelStyle: GoogleFonts.plusJakartaSans(fontSize: 13, fontWeight: FontWeight.w800),
-                  unselectedLabelStyle: GoogleFonts.plusJakartaSans(fontSize: 13, fontWeight: FontWeight.w600),
+                  labelStyle: GoogleFonts.plusJakartaSans(fontSize: 12.5, fontWeight: FontWeight.w800),
+                  unselectedLabelStyle: GoogleFonts.plusJakartaSans(fontSize: 12.5, fontWeight: FontWeight.w600),
                   indicatorSize: TabBarIndicatorSize.tab,
                   dividerColor: Colors.transparent,
                   tabs: [
-                    Tab(text: 'Square Contacts (${state.squareContacts.length})'),
-                    Tab(text: 'All Contacts (${state.allContacts.length})'),
+                    Tab(
+                      child: Padding(
+                        padding: const EdgeInsets.symmetric(horizontal: 4),
+                        child: Text('Square Contacts (${state.squareContacts.length})'),
+                      ),
+                    ),
+                    Tab(
+                      child: Padding(
+                        padding: const EdgeInsets.symmetric(horizontal: 4),
+                        child: Text('All Contacts (${state.allContacts.length})'),
+                      ),
+                    ),
                   ],
                 ),
               ),

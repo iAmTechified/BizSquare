@@ -8,6 +8,7 @@ class ContactActionSheet extends StatelessWidget {
   final VoidCallback onReviewDuplicates;
   final VoidCallback onManageLabels;
   final VoidCallback onSyncNow;
+  final VoidCallback? onSelectSyncAccount;
 
   const ContactActionSheet({
     super.key,
@@ -15,6 +16,7 @@ class ContactActionSheet extends StatelessWidget {
     required this.onReviewDuplicates,
     required this.onManageLabels,
     required this.onSyncNow,
+    this.onSelectSyncAccount,
   });
 
   static Future<void> show(
@@ -23,6 +25,7 @@ class ContactActionSheet extends StatelessWidget {
     required VoidCallback onReviewDuplicates,
     required VoidCallback onManageLabels,
     required VoidCallback onSyncNow,
+    VoidCallback? onSelectSyncAccount,
   }) {
     return showModalBottomSheet(
       context: context,
@@ -34,6 +37,7 @@ class ContactActionSheet extends StatelessWidget {
         onReviewDuplicates: onReviewDuplicates,
         onManageLabels: onManageLabels,
         onSyncNow: onSyncNow,
+        onSelectSyncAccount: onSelectSyncAccount,
       ),
     );
   }
@@ -109,6 +113,20 @@ class ContactActionSheet extends StatelessWidget {
               onTap: () {
                 Navigator.pop(context);
                 context.push('/contacts/archived');
+              },
+              isDark: isDark,
+            ),
+
+            // Target Sync Storage Account
+            _buildOption(
+              icon: HugeIcons.strokeRoundedSmartPhone01,
+              title: 'Target Storage Location',
+              subtitle: 'Choose where Square Contacts are saved (Google, SIM, Phone)',
+              onTap: () {
+                Navigator.pop(context);
+                if (onSelectSyncAccount != null) {
+                  onSelectSyncAccount!();
+                }
               },
               isDark: isDark,
             ),

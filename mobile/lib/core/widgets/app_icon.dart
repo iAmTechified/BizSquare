@@ -40,8 +40,8 @@ class AppIcon extends StatelessWidget {
   static const dynamic contacts = HugeIcons.strokeRoundedContact01;
   static const dynamic contactsSolid = HugeIcons.strokeRoundedContact01;
   
-  static const dynamic spotlight = HugeIcons.strokeRoundedFlash;
-  static const dynamic spotlightSolid = HugeIcons.strokeRoundedFlash;
+  static const dynamic spotlight = HugeIcons.strokeRoundedStar;
+  static const dynamic spotlightSolid = HugeIcons.strokeRoundedStar;
   
   static const dynamic profile = HugeIcons.strokeRoundedUser;
   static const dynamic profileSolid = HugeIcons.strokeRoundedUser;

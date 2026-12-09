@@ -65,7 +65,7 @@ class _SpotlightHomeCardState extends ConsumerState<SpotlightHomeCard> {
               Row(
                 children: [
                   const HugeIcon(
-                    icon: HugeIcons.strokeRoundedFlash,
+                    icon: HugeIcons.strokeRoundedStar,
                     color: Color(0xFFFF00A6),
                     size: 16,
                   ),

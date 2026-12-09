@@ -256,7 +256,7 @@ class _SpotlightHistoryScreenState extends ConsumerState<SpotlightHistoryScreen>
                   // Tab 1: Mine
                   _mine.isEmpty
                       ? _buildEmptyState(
-                          icon: HugeIcons.strokeRoundedFlash,
+                          icon: HugeIcons.strokeRoundedStar,
                           title: 'No Spotlight history yet.',
                           subtitle: 'Your Spotlight activity will appear here.',
                           isDark: isDark,

@@ -3,6 +3,7 @@ import 'package:flutter/foundation.dart' hide Category;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../providers/auth_state_provider.dart';
 import '../data/micro_niche_taxonomy.dart';
+import '../utils/user_friendly_error.dart';
 
 final apiServiceProvider = Provider<ApiService>((ref) {
   return ApiService(ref: ref);
@@ -189,21 +190,43 @@ class ApiService {
     }
   }
 
-  /// Fetch dynamic taxonomy from the backend
+  /// Fetch dynamic taxonomy from the backend with robust type checking & offline fallback
   Future<List<Category>> fetchTaxonomy() async {
     try {
       final response = await _dio.get('/taxonomy/categories');
-      final data = response.data as List<dynamic>;
-      return data.map((e) => Category.fromJson(e as Map<String, dynamic>)).toList();
+      final rawData = response.data;
+      List<dynamic> listData = [];
+
+      if (rawData is List) {
+        listData = rawData;
+      } else if (rawData is Map<String, dynamic>) {
+        if (rawData['categories'] is List) {
+          listData = rawData['categories'] as List<dynamic>;
+        } else if (rawData['data'] is List) {
+          listData = rawData['data'] as List<dynamic>;
+        } else if (rawData['items'] is List) {
+          listData = rawData['items'] as List<dynamic>;
+        }
+      }
+
+      if (listData.isEmpty) {
+        return MicroNicheTaxonomy.categories;
+      }
+
+      return listData
+          .whereType<Map<String, dynamic>>()
+          .map((e) => Category.fromJson(e))
+          .toList();
     } on DioException catch (e) {
+      final friendlyMsg = UserFriendlyError.format(e);
       final data = e.response?.data;
-      final msg = data is Map && data['message'] != null
-          ? data['message'] as String
-          : e.message ?? 'Failed to fetch taxonomy';
       final errCode = data is Map && data['code'] != null
           ? data['code'] as String
           : 'TAXONOMY_ERROR';
-      throw ApiException(message: msg, code: errCode, statusCode: e.response?.statusCode);
+      throw ApiException(message: friendlyMsg, code: errCode, statusCode: e.response?.statusCode);
+    } catch (e) {
+      debugPrint('Taxonomy parsing fallback to local offline taxonomy: $e');
+      return MicroNicheTaxonomy.categories;
     }
   }
 }

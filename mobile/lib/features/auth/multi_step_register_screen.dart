@@ -361,7 +361,7 @@ class _MultiStepRegisterScreenState extends ConsumerState<MultiStepRegisterScree
           ),
         ),
         content: Text(
-          'Your account has already been verified. If you cancel now, you will be signed out and can sign in anytime.',
+          'Your setup progress is saved. If you cancel now, you will be signed out and can sign back in anytime to complete setup.',
           style: GoogleFonts.plusJakartaSans(
             fontSize: 14,
             color: isDark ? const Color(0xFF94A3B8) : const Color(0xFF64748B),
@@ -427,19 +427,21 @@ class _MultiStepRegisterScreenState extends ConsumerState<MultiStepRegisterScree
             ),
           ),
           centerTitle: true,
-          actions: [
-            TextButton(
-              onPressed: _showCancelSetupDialog,
-              child: Text(
-                'Cancel & Sign In',
-                style: GoogleFonts.plusJakartaSans(
-                  fontSize: 12,
-                  fontWeight: FontWeight.w600,
-                  color: isDark ? const Color(0xFF94A3B8) : const Color(0xFF64748B),
-                ),
-              ),
-            ),
-          ],
+          actions: _step >= 6
+              ? [
+                  TextButton(
+                    onPressed: _showCancelSetupDialog,
+                    child: Text(
+                      'Cancel & Sign In',
+                      style: GoogleFonts.plusJakartaSans(
+                        fontSize: 12,
+                        fontWeight: FontWeight.w600,
+                        color: isDark ? const Color(0xFF94A3B8) : const Color(0xFF64748B),
+                      ),
+                    ),
+                  ),
+                ]
+              : const [],
         ),
         body: SafeArea(
           child: Column(

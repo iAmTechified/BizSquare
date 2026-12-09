@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+import '../../core/widgets/bizsquare_search_bar.dart';
 
 class DiscoverFeedScreen extends StatefulWidget {
   const DiscoverFeedScreen({super.key});
@@ -42,9 +43,10 @@ class _DiscoverFeedScreenState extends State<DiscoverFeedScreen> with SingleTick
       body: TabBarView(controller: _tab, children: [
         // Businesses Tab
         Column(children: [
-          Padding(
-            padding: const EdgeInsets.fromLTRB(16, 16, 16, 8),
-            child: TextField(decoration: InputDecoration(hintText: 'Search businesses...', prefixIcon: const Icon(Icons.search_outlined), filled: true, fillColor: const Color(0xFFF9FAFB), border: OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: BorderSide.none))),
+          BizSquareSearchBar(
+            value: '',
+            hintText: 'Search businesses...',
+            onChanged: (_) {},
           ),
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 16),

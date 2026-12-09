@@ -49,7 +49,7 @@ class _MainLayoutState extends ConsumerState<MainLayout> {
     ),
     _TabConfig(
       label: 'Spotlight',
-      icon: HugeIcons.strokeRoundedFlash,
+      icon: HugeIcons.strokeRoundedStar,
     ),
     _TabConfig(
       label: 'Profile',
@@ -103,10 +103,16 @@ class _MainLayoutState extends ConsumerState<MainLayout> {
             color: isDark ? const Color(0xFF131C31).withValues(alpha: 0.92) : Colors.white.withValues(alpha: 0.94),
             borderRadius: BorderRadius.circular(16),
             border: Border.all(
-              color: isDark ? const Color(0xFF2A364F) : const Color(0xFFE2E8F0),
+              color: const Color(0xFF10B981).withValues(alpha: isDark ? 0.35 : 0.25),
               width: 1.2,
             ),
             boxShadow: [
+              BoxShadow(
+                color: const Color(0xFF10B981).withValues(alpha: isDark ? 0.14 : 0.08),
+                blurRadius: 16,
+                spreadRadius: 0,
+                offset: const Offset(0, 4),
+              ),
               BoxShadow(
                 color: Colors.black.withValues(alpha: isDark ? 0.35 : 0.08),
                 blurRadius: 20,

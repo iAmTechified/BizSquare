@@ -258,7 +258,7 @@ void main() {
       expect(query, equals('Solar'));
 
       // Tap clear button
-      await tester.tap(find.byType(IconButton));
+      await tester.tap(find.byType(GestureDetector).first);
       await tester.pump();
       expect(query, equals(''));
       expect(cleared, isTrue);

@@ -6,6 +6,7 @@ import '../../core/motion/motion_primitives.dart';
 import '../../core/providers/auth_state_provider.dart';
 import '../../core/services/api_service.dart';
 import '../../core/theme/app_theme.dart';
+import '../../core/widgets/shimmer_loading.dart';
 
 class DailyWallCard {
   final String id;
@@ -162,7 +163,18 @@ class _DailyInteractiveWallScreenState extends ConsumerState<DailyInteractiveWal
       ),
       body: SafeArea(
         child: _isLoading
-            ? const Center(child: CircularProgressIndicator(color: AppTheme.primaryBlue))
+            ? Padding(
+                padding: const EdgeInsets.all(24),
+                child: ShimmerLoading(
+                  child: Column(
+                    children: [
+                      const ShimmerCard(height: 380, borderRadius: 24),
+                      const SizedBox(height: 24),
+                      const ShimmerCard(height: 56, borderRadius: 16),
+                    ],
+                  ),
+                ),
+              )
             : Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 16),
                 child: Column(

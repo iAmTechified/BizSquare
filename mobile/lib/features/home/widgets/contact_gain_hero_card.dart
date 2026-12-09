@@ -115,23 +115,60 @@ class ContactGainHeroCard extends StatelessWidget {
 
           // Main Hero Number or Explanatory State
           if (gained == 0) ...[
-            Text(
-              'Your community is getting ready.',
-              style: GoogleFonts.plusJakartaSans(
-                fontSize: 20,
-                fontWeight: FontWeight.w800,
-                color: isDark ? const Color(0xFFF8FAFC) : const Color(0xFF0F172A),
-                letterSpacing: -0.4,
-              ),
+            // Empty state: functional info card instead of generic waiting message
+            Row(
+              children: [
+                Expanded(
+                  child: _InfoStat(
+                    icon: HugeIcons.strokeRoundedTarget01,
+                    label: 'Weekly Target',
+                    value: '$target contacts',
+                    isDark: isDark,
+                    accent: const Color(0xFF0058FF),
+                  ),
+                ),
+                const SizedBox(width: 10),
+                Expanded(
+                  child: _InfoStat(
+                    icon: HugeIcons.strokeRoundedCalendar01,
+                    label: 'Next Cycle',
+                    value: 'Auto-match',
+                    isDark: isDark,
+                    accent: const Color(0xFF10B981),
+                  ),
+                ),
+              ],
             ),
-            const SizedBox(height: 8),
-            Text(
-              "We'll automatically introduce new verified contacts based on your profile and demand interests in the next weekly cycle.",
-              style: GoogleFonts.plusJakartaSans(
-                fontSize: 13,
-                fontWeight: FontWeight.w500,
-                height: 1.45,
-                color: isDark ? const Color(0xFF94A3B8) : const Color(0xFF64748B),
+            const SizedBox(height: 10),
+            Container(
+              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+              decoration: BoxDecoration(
+                color: isDark ? const Color(0xFF0F172A) : const Color(0xFFF8FAFC),
+                borderRadius: BorderRadius.circular(10),
+                border: Border.all(
+                  color: isDark ? const Color(0xFF1E293B) : const Color(0xFFE2E8F0),
+                ),
+              ),
+              child: Row(
+                children: [
+                  const HugeIcon(
+                    icon: HugeIcons.strokeRoundedInformationCircle,
+                    color: Color(0xFF94A3B8),
+                    size: 15,
+                  ),
+                  const SizedBox(width: 8),
+                  Expanded(
+                    child: Text(
+                      'Complete your profile to activate weekly auto-matching with verified buyers & sellers.',
+                      style: GoogleFonts.plusJakartaSans(
+                        fontSize: 12,
+                        fontWeight: FontWeight.w500,
+                        height: 1.4,
+                        color: isDark ? const Color(0xFF94A3B8) : const Color(0xFF64748B),
+                      ),
+                    ),
+                  ),
+                ],
               ),
             ),
           ] else if (isSyncPending) ...[
@@ -270,6 +307,63 @@ class ContactGainHeroCard extends StatelessWidget {
                 ),
               ),
             ),
+        ],
+      ),
+    );
+  }
+}
+
+class _InfoStat extends StatelessWidget {
+  final dynamic icon;
+  final String label;
+  final String value;
+  final bool isDark;
+  final Color accent;
+
+  const _InfoStat({
+    required this.icon,
+    required this.label,
+    required this.value,
+    required this.isDark,
+    required this.accent,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+      decoration: BoxDecoration(
+        color: accent.withValues(alpha: 0.08),
+        borderRadius: BorderRadius.circular(10),
+        border: Border.all(color: accent.withValues(alpha: 0.18)),
+      ),
+      child: Row(
+        children: [
+          HugeIcon(icon: icon, color: accent, size: 16),
+          const SizedBox(width: 8),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  label,
+                  style: GoogleFonts.plusJakartaSans(
+                    fontSize: 10,
+                    fontWeight: FontWeight.w600,
+                    color: isDark ? const Color(0xFF94A3B8) : const Color(0xFF64748B),
+                  ),
+                ),
+                Text(
+                  value,
+                  style: GoogleFonts.plusJakartaSans(
+                    fontSize: 13,
+                    fontWeight: FontWeight.w800,
+                    color: accent,
+                  ),
+                ),
+              ],
+            ),
+          ),
         ],
       ),
     );

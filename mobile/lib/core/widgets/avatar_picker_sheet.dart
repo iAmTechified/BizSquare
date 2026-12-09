@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:google_fonts/google_fonts.dart';
+import '../providers/auth_state_provider.dart';
 import '../services/avatar_service.dart';
 import 'animated_critter_avatar.dart';
 import 'bizsquare_loader.dart';
@@ -618,8 +619,10 @@ class _AvatarPickerSheetState extends ConsumerState<AvatarPickerSheet>
 
     if (_previewAvatar!.isLocal) {
       await notifier.selectLocalAvatar(_previewAvatar!);
+      final idx = AvatarService.getIndexForCritter(_previewAvatar!);
+      ref.read(userStateProvider.notifier).updateProfileInfo(avatarId: idx);
       if (widget.onAvatarSelected != null) {
-        widget.onAvatarSelected!(AvatarService.getIndexForCritter(_previewAvatar!));
+        widget.onAvatarSelected!(idx);
       }
       if (mounted) Navigator.pop(context);
     } else if (_previewAvatar!.onlineUrl != null) {
@@ -631,8 +634,10 @@ class _AvatarPickerSheetState extends ConsumerState<AvatarPickerSheet>
 
       if (mounted) {
         if (success) {
+          final idx = AvatarService.getIndexForCritter(_previewAvatar!);
+          ref.read(userStateProvider.notifier).updateProfileInfo(avatarId: idx);
           if (widget.onAvatarSelected != null) {
-            widget.onAvatarSelected!(AvatarService.getIndexForCritter(_previewAvatar!));
+            widget.onAvatarSelected!(idx);
           }
           ScaffoldMessenger.of(context).showSnackBar(
             SnackBar(

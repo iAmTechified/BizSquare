@@ -291,7 +291,7 @@ class _ProfileMainScreenState extends ConsumerState<ProfileMainScreen> {
                       ),
                       Divider(height: 1, color: isDark ? const Color(0xFF2A364F) : const Color(0xFFE2E8F0)),
                       ProfileSectionTile(
-                        icon: HugeIcons.strokeRoundedFlash,
+                        icon: HugeIcons.strokeRoundedStar,
                         title: 'Spotlight History',
                         subtitle: 'Review past community visibility flyers',
                         onTap: () => context.push('/spotlight/history'),

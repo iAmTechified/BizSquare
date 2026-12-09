@@ -100,7 +100,7 @@ class ProfileHeaderCard extends StatelessWidget {
                           child: Text(
                             name,
                             style: GoogleFonts.plusJakartaSans(
-                              fontSize: 18,
+                              fontSize: 16.5,
                               fontWeight: FontWeight.w800,
                               color: isDark ? const Color(0xFFF8FAFC) : const Color(0xFF0F172A),
                               letterSpacing: -0.3,

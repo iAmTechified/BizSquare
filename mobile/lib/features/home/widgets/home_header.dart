@@ -1,23 +1,18 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hugeicons/hugeicons.dart';
-import '../../../../core/widgets/animated_critter_avatar.dart';
+import '../../../../core/widgets/dicebear_avatar.dart';
 import '../../../../core/widgets/avatar_picker_sheet.dart';
-import '../../../../core/services/avatar_service.dart';
+import '../../../../core/providers/auth_state_provider.dart';
 
-class HomeHeader extends StatelessWidget {
-  final String? userName;
-  final String? businessName;
-  final int avatarId;
+class HomeHeader extends ConsumerWidget {
   final int unreadCount;
   final bool isNewUser;
 
   const HomeHeader({
     super.key,
-    this.userName,
-    this.businessName,
-    this.avatarId = 1,
     this.unreadCount = 0,
     this.isNewUser = false,
   });
@@ -31,10 +26,16 @@ class HomeHeader extends StatelessWidget {
   }
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
+    // Watch auth state directly — any profile update (name, avatar) reflects
+    // immediately everywhere without needing a manual refresh.
+    final authState = ref.watch(userStateProvider);
     final theme = Theme.of(context);
     final isDark = theme.brightness == Brightness.dark;
-    final displayName = userName ?? businessName ?? 'Partner';
+
+    final displayName = authState.businessName ?? authState.username ?? 'Partner';
+    // Use business name first, then username as the DiceBear seed
+    final avatarSeed = authState.username ?? authState.businessName ?? 'partner';
 
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
@@ -46,11 +47,9 @@ class HomeHeader extends StatelessWidget {
           Expanded(
             child: Row(
               children: [
-                AnimatedCritterAvatar(
-                  avatar: AvatarService.getAvatarByIndex(avatarId),
+                DiceBearAvatar(
+                  seed: avatarSeed,
                   size: 48,
-                  showGlow: false,
-                  isInteractive: true,
                   onTap: () => AvatarPickerSheet.show(context),
                 ),
                 const SizedBox(width: 14),
@@ -62,19 +61,19 @@ class HomeHeader extends StatelessWidget {
                       Text(
                         _getGreeting(),
                         style: GoogleFonts.plusJakartaSans(
-                          fontSize: 13,
+                          fontSize: 12,
                           fontWeight: FontWeight.w600,
                           color: isDark ? const Color(0xFF94A3B8) : const Color(0xFF64748B),
                         ),
                       ),
-                      const SizedBox(height: 2),
+                      const SizedBox(height: 1),
                       Text(
                         displayName,
                         style: GoogleFonts.plusJakartaSans(
-                          fontSize: 19,
+                          fontSize: 16.5,
                           fontWeight: FontWeight.w800,
                           color: isDark ? const Color(0xFFF8FAFC) : const Color(0xFF0F172A),
-                          letterSpacing: -0.4,
+                          letterSpacing: -0.3,
                         ),
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
@@ -86,7 +85,7 @@ class HomeHeader extends StatelessWidget {
             ),
           ),
 
-          // Right: Hugeicons Notification Bell with Unread Badge
+          // Right: Notification Bell with Unread Badge
           InkWell(
             onTap: () => context.push('/notifications'),
             borderRadius: BorderRadius.circular(12),

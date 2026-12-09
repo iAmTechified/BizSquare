@@ -24,29 +24,7 @@ class ContactGainWidgetCard extends ConsumerStatefulWidget {
   ConsumerState<ContactGainWidgetCard> createState() => _ContactGainWidgetCardState();
 }
 
-class _ContactGainWidgetCardState extends ConsumerState<ContactGainWidgetCard>
-    with SingleTickerProviderStateMixin {
-  late AnimationController _pulseController;
-  late Animation<double> _pulseAnimation;
-
-  @override
-  void initState() {
-    super.initState();
-    _pulseController = AnimationController(
-      vsync: this,
-      duration: const Duration(milliseconds: 1400),
-    );
-    _pulseAnimation = Tween<double>(begin: 1.0, end: 1.05).animate(
-      CurvedAnimation(parent: _pulseController, curve: Curves.easeInOut),
-    );
-  }
-
-  @override
-  void dispose() {
-    _pulseController.dispose();
-    super.dispose();
-  }
-
+class _ContactGainWidgetCardState extends ConsumerState<ContactGainWidgetCard> {
   @override
   Widget build(BuildContext context) {
     final liveData = ref.watch(contactGainWidgetProvider);
@@ -54,47 +32,25 @@ class _ContactGainWidgetCardState extends ConsumerState<ContactGainWidgetCard>
     final theme = Theme.of(context);
     final isDark = theme.brightness == Brightness.dark;
 
-    // Trigger attention pulse if state is READY
-    if (data.stateType == ContactGainWidgetStateType.ready) {
-      if (!_pulseController.isAnimating) {
-        _pulseController.repeat(reverse: true);
-      }
-    } else {
-      if (_pulseController.isAnimating) {
-        _pulseController.stop();
-        _pulseController.reset();
-      }
-    }
-
-    return AnimatedBuilder(
-      animation: _pulseAnimation,
-      builder: (context, child) {
-        final scale = data.stateType == ContactGainWidgetStateType.ready ? _pulseAnimation.value : 1.0;
-        return Transform.scale(
-          scale: scale,
-          child: child,
-        );
-      },
-      child: Material(
-        color: Colors.transparent,
-        child: InkWell(
-          onTap: () {
-            if (widget.onTap != null) {
-              widget.onTap!();
-            } else {
-              context.push(data.deepLink);
-            }
-          },
-          borderRadius: BorderRadius.circular(18),
-          child: AnimatedContainer(
-            duration: const Duration(milliseconds: 350),
-            curve: Curves.easeOutCubic,
-            padding: EdgeInsets.all(widget.size == WidgetSize.small ? 14 : 18),
-            decoration: _buildDecoration(data, isDark),
-            child: widget.size == WidgetSize.small
-                ? _buildSmallWidget(context, data, isDark)
-                : _buildMediumWidget(context, data, isDark),
-          ),
+    return Material(
+      color: Colors.transparent,
+      child: InkWell(
+        onTap: () {
+          if (widget.onTap != null) {
+            widget.onTap!();
+          } else {
+            context.push(data.deepLink);
+          }
+        },
+        borderRadius: BorderRadius.circular(18),
+        child: AnimatedContainer(
+          duration: const Duration(milliseconds: 350),
+          curve: Curves.easeOutCubic,
+          padding: EdgeInsets.all(widget.size == WidgetSize.small ? 14 : 18),
+          decoration: _buildDecoration(data, isDark),
+          child: widget.size == WidgetSize.small
+              ? _buildSmallWidget(context, data, isDark)
+              : _buildMediumWidget(context, data, isDark),
         ),
       ),
     );

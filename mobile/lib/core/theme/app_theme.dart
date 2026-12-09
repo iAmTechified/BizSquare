@@ -166,6 +166,11 @@ class AppTheme {
             textStyle: satoshi(fontSize: 14, fontWeight: FontWeight.w600),
           ),
         ),
+        dividerTheme: const DividerThemeData(
+          color: lightBorder,
+          thickness: 0.8,
+          space: 1,
+        ),
       );
 
   // === DARK THEME ===
@@ -250,6 +255,11 @@ class AppTheme {
             ),
             textStyle: satoshi(fontSize: 14, fontWeight: FontWeight.w600),
           ),
+        ),
+        dividerTheme: const DividerThemeData(
+          color: darkBorder,
+          thickness: 0.8,
+          space: 1,
         ),
       );
 }

@@ -348,7 +348,7 @@ class SpotlightCard extends StatelessWidget {
         mainAxisSize: MainAxisSize.min,
         children: [
           const HugeIcon(
-            icon: HugeIcons.strokeRoundedFlash,
+            icon: HugeIcons.strokeRoundedStar,
             color: Color(0xFF0058FF),
             size: 14,
           ),
